@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minutos de juego · Deportivo Alavés Femenino 2026-27</title>
+<style>
+:root{
+  --azul:#0b4f9c; --azul-osc:#073a73; --azul-claro:#7fb0e6; --fondo:#f3f6fa; --panel:#fff;
+  --texto:#16202c; --suave:#5d6b7b; --linea:#dfe5ec;
+  --tit:#0b4f9c; --sup:#7fb0e6; --cero:#e04848; --nc:#b9c1cb; --les:#f2a93b; --san:#8e1b1b; --sel:#f4d03f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px}
+.cab{background:linear-gradient(120deg,var(--azul-osc),var(--azul));color:#fff;padding:28px 20px 34px}
+.cab-in,.main{max-width:1180px;margin:0 auto}
+.cab small{letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-size:12px}
+.cab h1{margin:6px 0 4px;font-size:30px;font-weight:700}
+.cab p{margin:0;opacity:.85;font-size:14px}
+.escudo{display:flex;align-items:center;gap:14px}
+.escudo img{height:56px;width:auto}
+.main{padding:0 20px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:-18px}
+.kpi{background:var(--panel);border-radius:12px;padding:16px 18px;box-shadow:0 2px 8px rgba(7,58,115,.08);border-top:4px solid var(--azul)}
+.kpi span{display:block;font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font-size:30px;margin-top:4px;color:var(--azul-osc);font-variant-numeric:tabular-nums}
+.barra{position:sticky;top:0;z-index:20;background:rgba(243,246,250,.96);backdrop-filter:blur(6px);padding:12px 0;margin:18px 0 4px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:1px solid var(--linea)}
+.grupo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grupo>label{font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 13px;border-radius:999px;font:inherit;font-size:13px;color:var(--suave);cursor:pointer}
+.seg button.on{background:var(--azul);color:#fff}
+.tarjeta{background:var(--panel);border-radius:12px;padding:20px;margin-top:16px;box-shadow:0 2px 8px rgba(7,58,115,.06)}
+.tarjeta h2{margin:0 0 4px;font-size:18px;color:var(--azul-osc)}
+.sub{margin:0 0 14px;color:var(--suave);font-size:13px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:0;list-style:none;font-size:12.5px;color:var(--suave)}
+.leyenda li{display:flex;align-items:center;gap:6px}
+.sw{width:13px;height:13px;border-radius:3px;display:inline-block}
+/* barras */
+.fila{display:grid;grid-template-columns:90px 1fr 96px;gap:10px;align-items:center;height:28px;cursor:pointer;border-radius:6px;padding:0 4px}
+.fila:hover{background:#eef3fa}
+.fila .n{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pista{height:16px;display:flex;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(to right,#e7ecf2 0,#e7ecf2 1px,transparent 1px,transparent 25%)}
+.pista div{height:100%}
+.fila .v{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fila .v small{color:var(--suave)}
+.eje{display:grid;grid-template-columns:90px 1fr 96px;gap:10px;padding:0 4px;height:18px}
+.eje div{position:relative}
+.eje div span{position:absolute;white-space:nowrap;transform:translateX(-50%);font-size:11px;color:var(--suave)}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--linea);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:8px;padding:9px 11px;font-size:12.5px;z-index:50;max-width:260px;display:none}
+.tip b{display:block;margin-bottom:3px}
+.tip div{color:var(--suave)}
+/* matriz */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse}
+.mapa{border-collapse:separate;border-spacing:3px;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mapa th{font-size:11px;color:var(--suave);font-weight:600;line-height:1.2;padding:2px}
+.mapa th small{display:block;font-weight:400}
+.mapa th.copa{color:var(--azul)}
+.mapa td{text-align:center;padding:5px 2px;border-radius:4px;min-width:34px}
+.mapa td.nom{text-align:left;white-space:nowrap;padding-right:10px;position:sticky;left:0;background:#fff;cursor:pointer;font-weight:500;z-index:1}
+.mapa td.nom:hover{color:var(--azul);text-decoration:underline}
+.mapa td.pct{text-align:right;font-weight:600;padding-left:10px}
+.mapa .grp td{background:transparent;text-align:left;color:var(--azul);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:10px 2px 2px;font-weight:700}
+.solo-liga .c-copa{display:none}
+.mapa td{position:relative}
+.mapa td.ca::after,.mapa td.cr::after,.carta{content:'';display:inline-block;width:8px;height:11px;border-radius:1.5px;border:1px solid rgba(0,0,0,.35);background:#ffd400}
+.mapa td.ca::after,.mapa td.cr::after{position:absolute;top:2px;right:3px}
+.mapa td.cr::after,.carta.r{background:#d10f0f;border-color:rgba(255,255,255,.7)}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.pill.ape{background:#fff3c4;color:#7a5a00;border:1px solid #f0c94a}
+.pill.san{background:#fde2e2;color:#9b1111;border:1px solid #ef9a9a}
+.alerta{display:flex;gap:12px;align-items:flex-start;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.alerta .ic{font-size:20px;line-height:1}
+.alerta b{display:block;margin-bottom:2px}
+.alerta.san{background:#fde8e8;border:1px solid #f3b2b2;color:#7d1010}
+.alerta.ape{background:#fff6d6;border:1px solid #f0d27a;color:#6b4e00}
+.alerta.ok{background:#e9f6ee;border:1px solid #b5dfc3;color:#1d5b32}
+.alerta.info{background:var(--fondo);border:1px solid var(--linea);color:var(--suave)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:#fff;border:1px solid currentColor;border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer;color:inherit}
+.chip:hover{background:rgba(255,255,255,.6)}
+.mapa td.apl{background:repeating-linear-gradient(45deg,#eef1f5 0,#eef1f5 4px,#f8f9fb 4px,#f8f9fb 8px)}
+.mapa th.apl{color:#9aa6b2}
+.mapa td.tot{font-weight:500;color:var(--suave)}
+/* tabla */
+.res{width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.res th,.res td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}
+.res th:nth-child(-n+2),.res td:nth-child(-n+2){text-align:left}
+.res th{font-size:11.5px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;position:sticky;top:0;background:#fff}
+.res th:hover{color:var(--azul)}
+.res th.ord::after{content:" ▾";color:var(--azul)}
+.res th.ord.asc::after{content:" ▴"}
+.res tbody tr{cursor:pointer}
+.res tbody tr:hover{background:#eef3fa}
+.mini{display:inline-block;width:60px;height:6px;background:#e7ecf2;border-radius:3px;margin-left:8px;vertical-align:middle;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--azul)}
+details{margin-top:18px;font-size:13px;color:var(--suave)}
+details summary{cursor:pointer;color:var(--azul-osc);font-weight:600}
+details li{margin:5px 0}
+/* ficha */
+.velo{position:fixed;inset:0;background:rgba(7,30,60,.45);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:40px 14px;overflow:auto}
+.velo.on{display:flex}
+.ficha{background:#fff;border-radius:14px;max-width:720px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ficha-cab{background:linear-gradient(120deg,var(--azul-osc),var(--azul));color:#fff;padding:20px 22px;position:relative}
+.ficha-cab h3{margin:0;font-size:24px}
+.ficha-cab p{margin:4px 0 0;opacity:.85}
+.cerrar{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.ficha-cuerpo{padding:18px 22px 24px}
+.fk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+.fk div{background:var(--fondo);border-radius:10px;padding:10px 12px}
+.fk span{display:block;font-size:11px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.fk b{font-size:22px;color:var(--azul-osc);font-variant-numeric:tabular-nums}
+.partidos{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:1px solid var(--linea);padding-top:20px}
+.pc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.pc .col{width:100%;border-radius:4px 4px 0 0;min-height:3px}
+.pc .val{font-size:11px;margin-bottom:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.etq{display:flex;gap:6px;margin-top:4px}
+.etq span{flex:1;text-align:center;font-size:10.5px;color:var(--suave);line-height:1.2;min-width:0}
+.etq span b{display:block;color:var(--texto);font-weight:600}
+.pie{margin-top:26px;font-size:12px;color:var(--suave);text-align:center}
+@media (max-width:600px){.cab h1{font-size:24px}.fila,.eje{grid-template-columns:72px 1fr 84px}}
+@media print{.barra{position:static}.velo{display:none!important}.tarjeta{break-inside:avoid;box-shadow:none;border:1px solid var(--linea)}}
+</style>
+<style>
+.bloqueo{position:fixed;inset:0;z-index:100;background:linear-gradient(140deg,var(--azul-osc),var(--azul));display:flex;align-items:center;justify-content:center;padding:20px}
+.bloqueo.oculto,.modal.oculto{display:none}
+.caja-clave{background:#fff;border-radius:16px;padding:28px 26px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.caja-clave small{color:var(--suave);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.caja-clave h2{margin:6px 0 16px;color:var(--azul-osc)}
+.caja-clave input[type=password],.caja-clave input[type=text],.modal input[type=password],.modal input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--linea);border-radius:8px;font:inherit;margin-bottom:10px}
+.caja-clave label,.modal label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--suave);margin-bottom:14px}
+.btn{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:#eef2f7;color:var(--azul-osc)}
+.msg{font-size:13px;margin-top:10px;min-height:1.2em}
+.msg.err{color:#b3261e}.msg.ok{color:#1d6b3a}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(7,30,60,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto}
+.modal .caja-clave{max-width:460px}
+.modal p{font-size:13px;color:var(--suave);margin:0 0 12px}
+.modal .campo{font-size:12px;color:var(--suave);margin:4px 0 4px;display:block}
+.pie button.enlace{background:none;border:0;color:var(--azul);text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}
+.cargando{text-align:center;padding:80px 20px;color:var(--suave)}
+</style>
+</head>
+<body>
+<div class="bloqueo" id="bloqueo">
+  <form class="caja-clave" id="f-clave">
+    <small>Deportivo Alavés Femenino</small>
+    <h2>Minutos de juego</h2>
+    <input type="password" id="clave" placeholder="Contraseña del cuerpo técnico" autocomplete="current-password" autofocus>
+    <label><input type="checkbox" id="recordar" checked> Recordar en este dispositivo</label>
+    <button class="btn" id="b-entrar">Entrar</button>
+    <div class="msg" id="m-clave"></div>
+    <p class="pie" style="margin:14px 0 0"><button type="button" class="enlace" id="b-act2">Actualizar datos</button></p>
+  </form>
+</div>
+
+<div class="modal oculto" id="modal-act">
+  <div class="caja-clave">
+    <small>Solo para quien actualiza los datos</small>
+    <h2>Actualizar con el Excel nuevo</h2>
+    <p>Elige el Excel de minutos. Se cifra con la contraseña y se sube a GitHub; al terminar, la página se recarga con los datos nuevos para todo el CT.</p>
+    <span class="campo">Excel de minutos (.xlsx)</span>
+    <input type="file" id="a-excel" accept=".xlsx" style="margin-bottom:12px">
+    <span class="campo">Contraseña del CT (la que usarán para entrar)</span>
+    <input type="password" id="a-clave">
+    <span class="campo">Repositorio de GitHub (usuario/repositorio)</span>
+    <input type="text" id="a-repo" placeholder="aitzolroman98-design/minutos-alaves">
+    <span class="campo">Token de GitHub (se guarda solo en este navegador)</span>
+    <input type="password" id="a-token" placeholder="github_pat_…">
+    <button class="btn" id="a-subir">Subir y actualizar</button>
+    <div style="height:8px"></div>
+    <button class="btn sec" id="a-descargar">Solo generar el archivo datos.bin</button>
+    <div style="height:8px"></div>
+    <button class="btn sec" id="a-cerrar">Cerrar</button>
+    <div class="msg" id="a-msg"></div>
+  </div>
+</div>
+<header class="cab"><div class="cab-in escudo">
+  <div>
+    <small>Deportivo Alavés Femenino · Temporada 2026-27</small>
+    <h1>Minutos de juego</h1>
+    <p id="actualizado"></p>
+  </div>
+</div></header>
+
+<main class="main">
+  <section class="kpis">
+    <div class="kpi"><span>Partidos de liga jugados</span><b id="k-jor"></b></div>
+    <div class="kpi"><span>Minutos disputados en liga</span><b id="k-min"></b></div>
+    <div class="kpi"><span>Duración media por partido</span><b id="k-med"></b></div>
+  </section>
+
+  <section class="tarjeta" id="disciplina">
+    <h2>Disciplina</h2>
+    <p class="sub">Avisos para el próximo partido. En liga, con 4 amarillas la jugadora queda apercibida y con la 5ª cumple un partido de sanción; la roja también.</p>
+    <div id="alertas"></div>
+  </section>
+
+  <div class="barra">
+    <div class="grupo"><label>Competición</label>
+      <div class="seg" id="f-comp"><button data-v="liga" class="on">Liga</button><button data-v="total">Liga + Copa</button></div>
+    </div>
+    <div class="grupo"><label>Posición</label>
+      <div class="seg" id="f-pos"></div>
+    </div>
+  </div>
+
+  <section class="tarjeta">
+    <h2>Reparto de minutos por jugadora</h2>
+    <p class="sub" id="sub-barras"></p>
+    <ul class="leyenda"><li><span class="sw" style="background:var(--tit)"></span>Como titular</li><li><span class="sw" style="background:var(--sup)"></span>Saliendo desde el banquillo</li><li>Pulsa una jugadora para ver su ficha</li></ul>
+    <div id="barras"></div>
+  </section>
+
+  <section class="tarjeta">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h2>Partido a partido</h2>
+      <p class="sub">Minutos de cada jugadora en cada partido, con descuento incluido.</p></div>
+      <div class="grupo"><label>Ordenar</label><div class="seg" id="f-ord"><button data-v="pos" class="on">Por posición</button><button data-v="min">Más minutos primero</button></div></div>
+    </div>
+    <ul class="leyenda" id="ley-mapa"></ul>
+    <div class="scroll"><table class="mapa" id="mapa"></table></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Resumen por jugadora</h2>
+    <p class="sub">Pulsa un encabezado para ordenar y una fila para abrir la ficha. «% disp.» cuenta solo los partidos en que estaba disponible.</p>
+    <div class="scroll"><table class="res" id="res"></table></div>
+    <details><summary>Cómo se calculan los datos</summary><ul>
+      <li>Los minutos incluyen el tiempo de descuento. La duración de cada partido es el máximo jugado por una jugadora en él.</li>
+      <li>% de minutos: minutos de la jugadora entre los minutos totales del equipo en la competición elegida.</li>
+      <li>% disponible: igual, pero contando solo los partidos de liga en que no estaba lesionada, sancionada ni con la selección. No convocada (NC) sí cuenta, porque es decisión técnica.</li>
+      <li>Titular, Suplente, Sin jugar, NC y Baja cuentan partidos de la competición elegida. Baja agrupa lesión, sanción y selección.</li>
+    </ul></details>
+  </section>
+  <p class="pie">Datos: MINUTOS_TEMPORADA_Descuento.xlsx · Área de preparación física y nutrición · <button class="enlace" id="b-act">Actualizar datos</button></p>
+</main>
+
+<div class="tip" id="tip"></div>
+<div class="velo" id="velo"><div class="ficha" role="dialog" aria-modal="true">
+  <div class="ficha-cab"><h3 id="fi-nom"></h3><p id="fi-pos"></p><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div class="ficha-cuerpo">
+    <div class="fk" id="fi-kpis"></div>
+    <div class="partidos" id="fi-col"></div>
+    <div class="etq" id="fi-etq"></div>
+    <ul class="leyenda" id="fi-ley" style="margin-top:14px"></ul>
+  </div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+function arrancar(RAW, PARTIDOS){
+const POS = ['Portera','Central','Lateral','MCD','MCO','MP','Extremo','Delantera'];
+const POS_PL = {Portera:'Porteras',Central:'Centrales',Lateral:'Laterales',MCD:'MCD',MCO:'MCO',MP:'MP',Extremo:'Extremos',Delantera:'Delanteras'};
+const EST = {
+  'Titular':{c:'var(--tit)',t:'Titular',txt:'#fff'},
+  'Suplente':{c:'var(--sup)',t:'Desde el banquillo'},
+  'No participa':{c:'var(--cero)',t:'Convocada, sin jugar (0)',txt:'#fff'},
+  'No convocada':{c:'var(--nc)',t:'No convocada (NC)'},
+  'Lesionada':{c:'var(--les)',t:'Lesionada (LES)'},
+  'Sancionada':{c:'var(--san)',t:'Sancionada (SAN)',txt:'#fff'},
+  'Selección':{c:'var(--sel)',t:'Con la selección (SEL)'}
+};
+const BAJA = ['Lesionada','Sancionada','Selección'];
+const COD = {'LES.':'LES','SANC.':'SAN','SEL.':'SEL','NC':'NC'};
+
+// ---- datos ----
+const filas = RAW.map(([jugadora,posicion,orden,p,min,cod,estado,tarjeta]) => ({jugadora,posicion,orden,p,min,cod,estado,tarjeta}));
+const dur = {}; filas.forEach(f => { if (f.min != null) dur[f.p] = Math.max(dur[f.p] || 0, f.min); });
+const esLiga = p => PARTIDOS.find(x => x.n === p).c === 'Liga';
+const posibles = {liga:0,total:0};
+PARTIDOS.forEach(x => { if (dur[x.n]) { posibles.total += dur[x.n]; if (x.c === 'Liga') posibles.liga += dur[x.n]; } });
+const jug = new Map();
+filas.forEach(f => {
+  if (!jug.has(f.jugadora)) jug.set(f.jugadora, {nombre:f.jugadora,pos:f.posicion,orden:f.orden,partidos:{}});
+  jug.get(f.jugadora).partidos[f.p] = f;
+});
+function stats(j, comp){
+  const s = {min:0,tit_min:0,sup_min:0,titular:0,suplente:0,sin_jugar:0,nc:0,baja:0,disp:0,partidos:0};
+  PARTIDOS.forEach(x => {
+    if (comp === 'liga' && x.c !== 'Liga') return;
+    const f = j.partidos[x.n]; if (!f) return;
+    const m = f.min || 0; s.partidos++; s.min += m;
+    if (f.estado === 'Titular'){ s.titular++; s.tit_min += m; }
+    else if (f.estado === 'Suplente'){ s.suplente++; s.sup_min += m; }
+    else if (f.estado === 'No participa') s.sin_jugar++;
+    else if (f.estado === 'No convocada') s.nc++;
+    else if (BAJA.includes(f.estado)) s.baja++;
+    if (!BAJA.includes(f.estado)) s.disp += dur[x.n] || 0;
+  });
+  s.max = posibles[comp];
+  s.pct = s.max ? Math.round(s.min / s.max * 100) : 0;
+  s.pct_disp = s.disp ? Math.round(s.min / s.disp * 100) : null;
+  return s;
+}
+
+// ---- disciplina (amarillas: ciclo de 5 en liga; apercibida con 4) ----
+const CICLO = 5;
+const jugados = comp => PARTIDOS.filter(x => x.c === comp && dur[x.n]);
+function disciplina(j){
+  const d = {amaLiga:0, amaCopa:0, rojas:0, eventos:[]};
+  ['Liga','Copa'].forEach(comp => {
+    const lista = jugados(comp);
+    let ama = 0;
+    lista.forEach((x, i) => {
+      const f = j.partidos[x.n]; if (!f || !f.tarjeta) return;
+      let motivo = null;
+      if (f.tarjeta === 'R'){ d.rojas++; motivo = 'Roja'; }
+      else { ama++; if (comp === 'Liga') d.amaLiga++; else d.amaCopa++; if (comp === 'Liga' && ama % CICLO === 0) motivo = ama + 'ª amarilla'; }
+      if (motivo){ const sig = lista[i + 1]; d.eventos.push({comp, motivo, partido:x, cumplida: sig || null}); }
+    });
+  });
+  d.ciclo = d.amaLiga % CICLO;
+  d.apercibida = d.ciclo === CICLO - 1;
+  d.aUna = d.ciclo === CICLO - 2;
+  d.pendientes = d.eventos.filter(e => !e.cumplida);
+  return d;
+}
+const DISC = new Map([...new Set(filas.map(f => f.jugadora))].map(n => [n, null]));
+function badges(nombre){
+  const d = DISC.get(nombre), out = [];
+  if (d.pendientes.length) out.push(el('span',{class:'pill san', title:'Sancionada para el próximo partido'}, 'Sancionada'));
+  else if (d.apercibida) out.push(el('span',{class:'pill ape', title:'4 amarillas en liga: una más y cumple sanción'}, 'Apercibida'));
+  return out;
+}
+
+// ---- estado ----
+const estado = {comp:'liga', pos:'Todas', orden:'min', asc:false, ordMapa:'pos'};
+const $ = id => document.getElementById(id);
+const el = (tag, attrs={}, ...hijos) => { const e = document.createElement(tag); for (const k in attrs){ if (k==='style') e.style.cssText = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } hijos.flat().forEach(h => h != null && e.append(h)); return e; };
+jug.forEach((j, n) => DISC.set(n, disciplina(j)));
+const visibles = () =>[...jug.values()].filter(j => estado.pos === 'Todas' || j.pos === estado.pos);
+
+// ---- cabecera ----
+const nLiga = PARTIDOS.filter(x => x.c === 'Liga' && dur[x.n]).length;
+$('k-jor').textContent = nLiga;
+$('k-min').textContent = posibles.liga.toLocaleString('es-ES') + '′';
+$('k-med').textContent = Math.round(posibles.liga / nLiga) + '′';
+const ultima = PARTIDOS.filter(x => x.c === 'Liga' && dur[x.n]).pop();
+$('actualizado').textContent = 'Datos hasta la ' + ultima.j + ' (' + ultima.nombre + ')' + (PARTIDOS.some(x => x.aplazado) ? ' · ' + PARTIDOS.filter(x => x.aplazado).map(x => x.j).join(', ') + ' aplazada' : '') + ' · minutos con descuento incluido';
+
+// ---- tooltip ----
+const tip = $('tip');
+function mostrarTip(ev, titulo, lineas){
+  tip.replaceChildren(el('b',{},titulo), ...lineas.map(l => el('div',{},l)));
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const ocultarTip = () => { tip.style.display = 'none'; };
+
+// ---- filtros ----
+$('f-pos').append(...['Todas', ...POS].map(p => el('button',{'data-v':p, class: p==='Todas'?'on':''}, p==='Todas'?'Todas':POS_PL[p])));
+function segmento(id, clave){
+  $(id).addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    estado[clave] = b.dataset.v;
+    $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    pintar();
+  });
+}
+segmento('f-comp','comp'); segmento('f-pos','pos'); segmento('f-ord','ordMapa');
+
+// ---- barras ----
+function pintarBarras(){
+  const c = estado.comp;
+  $('sub-barras').textContent = (c === 'liga' ? 'Porcentaje de los ' + posibles.liga + ' minutos de liga' : 'Porcentaje de los ' + posibles.total + ' minutos de liga y Copa') + (estado.pos === 'Todas' ? '' : ' · ' + POS_PL[estado.pos]) + '.';
+  const datos = visibles().map(j => ({j, s:stats(j,c)})).filter(d => d.s.partidos > 0).sort((a,b) => b.s.min - a.s.min || a.j.orden - b.j.orden);
+  const eje = el('div',{class:'eje'}, el('span'), el('div',{}, [0,25,50,75,100].map(v => el('span',{style:'left:'+v+'%'}, v+' %'))), el('span'));
+  const cont = $('barras'); cont.replaceChildren(eje);
+  datos.forEach(({j,s}) => {
+    const pista = el('div',{class:'pista'},
+      el('div',{style:'width:'+(s.tit_min/s.max*100)+'%;background:var(--tit)'}),
+      el('div',{style:'width:'+(s.sup_min/s.max*100)+'%;background:var(--sup)'}));
+    const lineas = [j.pos, 'Como titular: ' + s.tit_min + '′ (' + s.titular + ' partidos)', 'Desde el banquillo: ' + s.sup_min + '′ (' + s.suplente + ' partidos)', 'Total: ' + s.min + '′ de ' + s.max + '′'];
+    if (c === 'liga' && s.pct_disp !== null && s.pct_disp !== s.pct) lineas.push('Sobre partidos disponible: ' + s.pct_disp + ' %');
+    const dj = DISC.get(j.nombre);
+    if (dj.amaLiga || dj.amaCopa || dj.rojas) lineas.push('Tarjetas: ' + dj.amaLiga + ' amarillas en liga, ' + dj.amaCopa + ' en Copa' + (dj.rojas ? ', ' + dj.rojas + ' roja' + (dj.rojas > 1 ? 's' : '') : ''));
+    if (dj.pendientes.length) lineas.push('⛔ Sancionada para el próximo partido'); else if (dj.apercibida) lineas.push('⚠️ Apercibida');
+    cont.append(el('div',{class:'fila', onclick:() => abrirFicha(j.nombre), onmousemove: ev => mostrarTip(ev, j.nombre, lineas), onmouseleave: ocultarTip},
+      el('span',{class:'n'}, j.nombre), pista, el('span',{class:'v'}, s.pct + ' % ', el('small',{}, s.min + '′'))));
+  });
+}
+
+// ---- matriz ----
+$('ley-mapa').append(...Object.values(EST).map(e => el('li',{}, el('span',{class:'sw',style:'background:'+e.c}), e.t)),
+  el('li',{}, el('span',{class:'carta'}), 'Amarilla'), el('li',{}, el('span',{class:'carta r'}), 'Roja'));
+function celda(f){
+  if (!f) return el('td',{});
+  const e = EST[f.estado];
+  const txt = f.cod ? (COD[f.cod] || f.cod) : f.min;
+  const extra = f.tarjeta === 'A' ? ' · Amarilla' : f.tarjeta === 'R' ? ' · Roja' : '';
+  return el('td',{class: f.tarjeta === 'A' ? 'ca' : f.tarjeta === 'R' ? 'cr' : '', style:'background:'+e.c+(e.txt?';color:'+e.txt:''), title: e.t + (f.min != null ? ' · ' + f.min + '′' : '') + extra}, String(txt));
+}
+function pintarMapa(){
+  const c = estado.comp, t = $('mapa');
+  t.className = 'mapa' + (c === 'liga' ? ' solo-liga' : '');
+  const cab = el('tr',{}, el('th',{style:'text-align:left'},'Jugadora'),
+    PARTIDOS.map(x => el('th',{class: x.c==='Copa' ? 'copa c-copa' : (x.aplazado ? 'apl' : '')}, x.j, el('small',{}, x.r))),
+    el('th',{style:'text-align:right;padding-left:10px'}, c === 'liga' ? 'Min. liga' : 'Min. total'),
+    el('th',{style:'text-align:right'}, c === 'liga' ? '% liga' : '% total'));
+  const cuerpo = el('tbody');
+  const porMin = estado.ordMapa === 'min';
+  const lista = visibles().filter(j => stats(j,c).partidos > 0).sort((a,b) => porMin ? (stats(b,c).min - stats(a,c).min || a.orden - b.orden) : a.orden - b.orden);
+  let grupo = null;
+  lista.forEach(j => {
+    if (!porMin && estado.pos === 'Todas' && j.pos !== grupo){ grupo = j.pos; cuerpo.append(el('tr',{class:'grp'}, el('td',{colspan:PARTIDOS.length+3}, POS_PL[grupo]))); }
+    const s = stats(j,c);
+    cuerpo.append(el('tr',{},
+      el('td',{class:'nom', onclick:() => abrirFicha(j.nombre)}, j.nombre, badges(j.nombre)),
+      PARTIDOS.map(x => { const td = celda(j.partidos[x.n]); if (x.c === 'Copa') td.classList.add('c-copa'); if (x.aplazado) td.classList.add('apl'); return td; }),
+      el('td',{class:'pct tot'}, s.min + '′'),
+      el('td',{class:'pct'}, s.pct + ' %')));
+  });
+  t.replaceChildren(el('thead',{},cab), cuerpo);
+}
+
+// ---- tabla ----
+const COLS = [
+  {k:'nombre',t:'Jugadora',v:(j,s)=>j.nombre},{k:'pos',t:'Posición',v:(j,s)=>j.pos,o:(j)=>POS.indexOf(j.pos)*100+j.orden},
+  {k:'min',t:'Minutos',v:(j,s)=>s.min},{k:'pct',t:'% min.',v:(j,s)=>s.pct},{k:'pct_disp',t:'% disp.',v:(j,s)=>s.pct_disp},
+  {k:'titular',t:'Titular',v:(j,s)=>s.titular},{k:'suplente',t:'Suplente',v:(j,s)=>s.suplente},
+  {k:'sin_jugar',t:'Sin jugar',v:(j,s)=>s.sin_jugar},{k:'nc',t:'NC',v:(j,s)=>s.nc},{k:'baja',t:'Baja',v:(j,s)=>s.baja},
+  {k:'amaL',t:'Amar. liga',v:(j)=>DISC.get(j.nombre).amaLiga},{k:'amaC',t:'Amar. Copa',v:(j)=>DISC.get(j.nombre).amaCopa},{k:'rojas',t:'Rojas',v:(j)=>DISC.get(j.nombre).rojas}
+];
+function pintarTabla(){
+  const c = estado.comp, t = $('res');
+  const col = COLS.find(x => x.k === estado.orden);
+  const datos = visibles().map(j => ({j, s: stats(j,c), sl: stats(j,'liga')})).filter(d => d.s.partidos > 0);
+  datos.forEach(d => { d.s.pct_disp = d.sl.pct_disp; });
+  datos.sort((a,b) => {
+    let va = col.o ? col.o(a.j) : col.v(a.j,a.s), vb = col.o ? col.o(b.j) : col.v(b.j,b.s);
+    if (va == null) va = -1; if (vb == null) vb = -1;
+    const r = typeof va === 'string' ? va.localeCompare(vb,'es') : va - vb;
+    return (estado.asc ? r : -r) || b.s.min - a.s.min;
+  });
+  const cab = el('tr',{}, COLS.map(x => el('th',{class: x.k===estado.orden ? 'ord'+(estado.asc?' asc':'') : '', onclick:() => {
+    if (estado.orden === x.k) estado.asc = !estado.asc; else { estado.orden = x.k; estado.asc = (x.k==='nombre'||x.k==='pos'); }
+    pintarTabla();
+  }}, x.t)));
+  const cuerpo = el('tbody',{}, datos.map(({j,s}) => el('tr',{onclick:() => abrirFicha(j.nombre)},
+    el('td',{style:'font-weight:500'}, j.nombre, badges(j.nombre)), el('td',{}, j.pos), el('td',{}, s.min),
+    el('td',{}, s.pct + ' %', el('span',{class:'mini'}, el('i',{style:'width:'+s.pct+'%'}))),
+    el('td',{}, s.pct_disp == null ? '—' : s.pct_disp + ' %'),
+    el('td',{}, s.titular), el('td',{}, s.suplente), el('td',{style: s.sin_jugar ? 'color:var(--cero);font-weight:600' : ''}, s.sin_jugar),
+    el('td',{}, s.nc), el('td',{}, s.baja),
+    ...['amaLiga','amaCopa','rojas'].map(k => { const v = DISC.get(j.nombre)[k]; return el('td',{style: v ? 'font-weight:700' : 'color:#b3bcc6'}, v ? el('span',{class:'carta'+(k==='rojas'?' r':''),style:'margin-right:5px;vertical-align:-1px'}) : null, String(v)); }))));
+  t.replaceChildren(el('thead',{},cab), cuerpo);
+}
+
+// ---- ficha ----
+function abrirFicha(nombre){
+  ocultarTip();
+  const j = jug.get(nombre), sl = stats(j,'liga'), st = stats(j,'total');
+  $('fi-nom').textContent = j.nombre;
+  const dj = DISC.get(nombre);
+  $('fi-pos').replaceChildren(j.pos + ' · ' + sl.titular + ' titularidades y ' + sl.suplente + ' suplencias en liga', ...badges(nombre));
+  const k = [['Min. liga', sl.min + '′'], ['% liga', sl.pct + ' %'], ['% disponible', sl.pct_disp == null ? '—' : sl.pct_disp + ' %'], ['Min. Copa', (st.min - sl.min) + '′'], ['Min. totales', st.min + '′'], ['Amarillas liga', dj.amaLiga + (dj.amaLiga ? ' (' + dj.ciclo + '/' + (CICLO-1) + ')' : '')], ['Amarillas Copa', dj.amaCopa], ['Rojas', dj.rojas]];
+  $('fi-kpis').replaceChildren(...k.map(([a,b]) => el('div',{}, el('span',{},a), el('b',{},b))));
+  const maxDur = Math.max(...Object.values(dur));
+  $('fi-col').replaceChildren(...PARTIDOS.map(x => {
+    const f = j.partidos[x.n];
+    if (!f) return el('div',{class:'pc'}, el('span',{class:'val'},'–'));
+    const e = EST[f.estado], m = f.min || 0;
+    const alto = m ? (m / maxDur * 100) : 4;
+    const etiqueta = f.cod ? (COD[f.cod] || f.cod) : m + '′';
+    const ct = f.tarjeta ? el('span',{class:'carta'+(f.tarjeta==='R'?' r':''),style:'margin-bottom:3px'}) : null;
+    return el('div',{class:'pc', onmousemove: ev => mostrarTip(ev, x.nombre, [e.t, m + '′ de ' + dur[x.n] + '′'].concat(f.tarjeta ? [f.tarjeta === 'R' ? 'Tarjeta roja' : 'Tarjeta amarilla'] : [])), onmouseleave: ocultarTip},
+      ct, el('span',{class:'val'}, etiqueta), el('div',{class:'col', style:'height:'+alto+'%;background:'+e.c}));
+  }));
+  $('fi-etq').replaceChildren(...PARTIDOS.map(x => el('span',{}, el('b',{}, x.j), x.r)));
+  const usados = [...new Set(Object.values(j.partidos).map(f => f.estado))];
+  $('fi-ley').replaceChildren(...Object.keys(EST).filter(k => usados.includes(k)).map(k => el('li',{}, el('span',{class:'sw',style:'background:'+EST[k].c}), EST[k].t)));
+  $('velo').classList.add('on');
+}
+const cerrarFicha = () => { $('velo').classList.remove('on'); ocultarTip(); };
+$('cerrar').addEventListener('click', cerrarFicha);
+$('velo').addEventListener('click', ev => { if (ev.target === $('velo')) cerrarFicha(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrarFicha(); });
+
+// ---- alertas ----
+function pintarAlertas(){
+  const todas = [...jug.values()].sort((a,b) => a.orden - b.orden);
+  const chip = (j, txt) => el('button',{class:'chip', onclick:() => abrirFicha(j.nombre)}, txt);
+  const caja = (cls, ic, titulo, cuerpo) => el('div',{class:'alerta '+cls}, el('span',{class:'ic'}, ic), el('div',{}, el('b',{}, titulo), cuerpo));
+  const out = [];
+  const san = todas.filter(j => DISC.get(j.nombre).pendientes.length);
+  const ape = todas.filter(j => !DISC.get(j.nombre).pendientes.length && DISC.get(j.nombre).apercibida);
+  const una = todas.filter(j => DISC.get(j.nombre).aUna);
+  if (san.length) out.push(caja('san','⛔','Sancionadas para el próximo partido', el('div',{class:'chips'}, san.flatMap(j => DISC.get(j.nombre).pendientes.map(e => chip(j, j.nombre + ' · ' + e.motivo + ' en ' + e.partido.j + ' (' + e.comp + ')'))))));
+  if (ape.length) out.push(caja('ape','⚠️','Apercibidas: con una amarilla más en liga, se pierden el siguiente partido', el('div',{class:'chips'}, ape.map(j => chip(j, j.nombre + ' · ' + DISC.get(j.nombre).amaLiga + ' amarillas')))));
+  if (!san.length && !ape.length) out.push(caja('ok','✅','Ninguna jugadora sancionada ni apercibida para el próximo partido', null));
+  if (una.length) out.push(caja('info','🟨','A dos amarillas de la sanción (3 en el ciclo)', el('div',{class:'chips'}, una.map(j => chip(j, j.nombre + ' · ' + DISC.get(j.nombre).amaLiga)))));
+  const hechas = todas.flatMap(j => DISC.get(j.nombre).eventos.filter(e => e.cumplida).map(e => ({j, e})));
+  if (hechas.length) out.push(caja('info','✔️','Sanciones ya cumplidas', el('div',{class:'chips'}, hechas.map(({j,e}) => chip(j, j.nombre + ' · ' + e.motivo + ' en ' + e.partido.j + ' (' + e.partido.r + '), cumplida en ' + e.cumplida.j)))));
+  $('alertas').replaceChildren(...out);
+}
+
+function pintar(){ pintarBarras(); pintarMapa(); pintarTabla(); }
+pintarAlertas();
+pintar();
+}
+
+// ================= CONFIGURACIÓN =================
+const ARCHIVO_DATOS = 'datos.bin';          // Excel cifrado que lee la página
+const EXCLUIR = ['IRAIDE'];                 // jugadoras que no se muestran
+const JORNADAS_APLAZADAS = [10];            // se muestran como columna "Aplazada"
+const POSICIONES = {
+  SOFI:'Portera', SOMEA:'Portera', PICHI:'Central', 'INÉS':'Central', INES:'Central', AMAYA:'Central',
+  JULIETTE:'Lateral', MERCHE:'Lateral', LAIA:'Lateral', HANANE:'Lateral', NAYADET:'MCD', SHINJI:'MCD',
+  CELIA:'MCO', VILES:'MCO', NAVA:'MCO', ALMU:'MP', ANDREA:'MP', CARMEN:'Extremo', YORLADIZ:'Extremo',
+  GUALLAR:'Extremo', SARAH:'Extremo', KUMBA:'Delantera', REYES:'Delantera'
+};
+const RIVALES = {
+  VALENCIA:['VAL','Valencia'], ATM:['ATM','Atlético'], GRANADA:['GRA','Granada'], FCB:['FCB','FC Barcelona'],
+  MADRID:['MAD','Madrid CFF'], ESPANYOL:['ESP','Espanyol'], SEVILLA:['SEV','Sevilla'], DEPOR:['DEP','Depor'],
+  'REAL SOC':['RSO','Real Sociedad'], EIBAR:['EIB','Eibar'], 'CACEREÑO':['CAC','Cacereño'], DUX:['DUX','DUX Logroño'],
+  ATHLETIC:['ATH','Athletic'], ATH:['ATH','Athletic'], RM:['RMA','Real Madrid'], TENERIFE:['TEN','Tenerife'], BADALONA:['BAD','Badalona']
+};
+// Colores de relleno del Excel -> situación; color de letra -> tarjeta
+const RELLENOS = {'FF92D050':'Titular','FFFFC000':'Suplente','FFFF0000':'No participa','FF7030A0':'No convocada','FF00B0F0':'Lesionada','FFC00000':'Sancionada','FFFFFF00':'Selección'};
+const LETRA_TARJETA = {'FFFFFF00':'A','FFFF0000':'R'};
+
+// ================= CIFRADO (AES-GCM + PBKDF2) =================
+const MAGIA = new TextEncoder().encode('MIN1');
+async function clavePBKDF2(pass, sal){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:sal, iterations:200000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function cifrar(buf, pass){
+  const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, await clavePBKDF2(pass, sal), buf));
+  const out = new Uint8Array(4 + 16 + 12 + ct.length);
+  out.set(MAGIA, 0); out.set(sal, 4); out.set(iv, 20); out.set(ct, 32);
+  return out;
+}
+async function descifrar(buf, pass){
+  const b = new Uint8Array(buf);
+  if (String.fromCharCode(...b.slice(0,4)) !== 'MIN1') throw new Error('formato');
+  return crypto.subtle.decrypt({name:'AES-GCM', iv:b.slice(20,32)}, await clavePBKDF2(pass, b.slice(4,20)), b.slice(32));
+}
+
+// ================= LECTURA DEL EXCEL =================
+const colNum = s => s.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+function columnasDeFormula(f){
+  const cols = new Set();
+  (f || '').replace(/^=/, '').replace(/^[A-Z]+\(|\)$/gi, '').split(/[,;]/).forEach(arg => {
+    const m = arg.trim().match(/^\$?([A-Z]+)\$?\d+(?::\$?([A-Z]+)\$?\d+)?$/i);
+    if (!m) return;
+    const a = colNum(m[1].toUpperCase()), b = m[2] ? colNum(m[2].toUpperCase()) : a;
+    for (let c = Math.min(a,b); c <= Math.max(a,b); c++) cols.add(c);
+  });
+  return cols;
+}
+const formulaDe = cell => cell.formula || (cell.value && typeof cell.value === 'object' && (cell.value.formula || cell.value.sharedFormula)) || '';
+const nombreBonito = s => s.toLocaleLowerCase('es').replace(/(^|\s)\S/g, c => c.toLocaleUpperCase('es'));
+const argb = c => (c && c.argb) ? c.argb.toUpperCase() : null;
+
+async function leerExcel(buf){
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.load(buf);
+  const ws = wb.getWorksheet('MINUTOS') || wb.worksheets[0];
+  const cab = ws.getRow(1);
+  let cTL = null, cTC = null;
+  cab.eachCell((cell, col) => {
+    const v = String(cell.value || '').trim().toUpperCase();
+    if (v === 'TOTAL LIGA' && !cTL) cTL = col;
+    if (v === 'TOTAL COPA' && !cTC) cTC = col;
+  });
+  if (!cTL) throw new Error('No encuentro la columna TOTAL LIGA en la fila 1.');
+  const copa = cTC ? columnasDeFormula(formulaDe(ws.getRow(2).getCell(cTC))) : new Set();
+  // jugadoras: desde la fila 2 hasta la primera fila sin nombre
+  const jugadoras = [];
+  for (let r = 2; r <= ws.rowCount; r++){
+    const nom = String(ws.getRow(r).getCell(1).value || '').trim();
+    if (!nom) break;
+    if (EXCLUIR.includes(nom.toUpperCase())) continue;
+    jugadoras.push({r, nom});
+  }
+  // partidos jugados: columnas con algún dato
+  const PARTIDOS = [], RAW = [];
+  let jor = 0;
+  for (let c = 2; c < cTL; c++){
+    const cabTxt = String(cab.getCell(c).value || '').trim().toUpperCase();
+    if (!cabTxt) continue;
+    const conDatos = jugadoras.some(j => { const v = ws.getRow(j.r).getCell(c).value; return v !== null && v !== undefined && v !== ''; });
+    if (!conDatos) continue;
+    const esCopa = copa.has(c);
+    const [corto, largo] = RIVALES[cabTxt] || [cabTxt.slice(0,3), nombreBonito(cabTxt)];
+    let etiqueta = 'Copa';
+    if (!esCopa){
+      jor++;
+      while (JORNADAS_APLAZADAS.includes(jor)){ PARTIDOS.push({n:'apl'+jor, j:'J'+jor, r:'Aplaz.', nombre:'J'+jor+' aplazada', c:'Liga', aplazado:true}); jor++; }
+      etiqueta = 'J' + jor;
+    }
+    PARTIDOS.push({n:c, j:etiqueta, r:corto, nombre: largo + (esCopa ? ' (Copa)' : ''), c: esCopa ? 'Copa' : 'Liga'});
+    jugadoras.forEach((j, i) => {
+      const cell = ws.getRow(j.r).getCell(c);
+      let v = cell.value;
+      if (v && typeof v === 'object' && 'result' in v) v = v.result;
+      if (v === null || v === undefined || v === '') return;
+      const estado = RELLENOS[argb(cell.fill && cell.fill.fgColor)] || (typeof v === 'number' ? (v > 0 ? 'Titular' : 'No participa') : 'No convocada');
+      const tarjeta = LETRA_TARJETA[argb(cell.font && cell.font.color)] || null;
+      const min = typeof v === 'number' ? Math.round(v) : (/^\d+$/.test(String(v).trim()) ? +String(v).trim() : null);
+      const cod = min === null ? String(v).trim().toUpperCase() : null;
+      RAW.push([nombreBonito(j.nom), POSICIONES[j.nom.toUpperCase()] || 'Otra', i + 1, c, min, cod, estado, tarjeta]);
+    });
+  }
+  return {RAW, PARTIDOS};
+}
+
+// ================= ARRANQUE =================
+const CLAVE_LS = 'minutos-alaves-clave';
+async function cargar(pass){
+  const r = await fetch(ARCHIVO_DATOS + '?t=' + Date.now(), {cache:'no-store'});
+  if (!r.ok) throw new Error('sin-datos');
+  const plano = await descifrar(await r.arrayBuffer(), pass);
+  return leerExcel(plano);
+}
+async function entrar(pass, recordar){
+  const m = document.getElementById('m-clave'), b = document.getElementById('b-entrar');
+  m.textContent = 'Cargando…'; m.className = 'msg'; b.disabled = true;
+  try {
+    const {RAW, PARTIDOS} = await cargar(pass);
+    if (recordar) localStorage.setItem(CLAVE_LS, pass); else sessionStorage.setItem(CLAVE_LS, pass);
+    window.CLAVE_ACTUAL = pass;
+    document.getElementById('bloqueo').classList.add('oculto');
+    arrancar(RAW, PARTIDOS);
+  } catch (e) {
+    localStorage.removeItem(CLAVE_LS); sessionStorage.removeItem(CLAVE_LS);
+    m.className = 'msg err';
+    m.textContent = e.message === 'sin-datos' ? 'Todavía no hay datos subidos (falta datos.bin).' : (e.name === 'OperationError' ? 'Contraseña incorrecta.' : 'Error al leer los datos: ' + e.message);
+    b.disabled = false;
+  }
+}
+document.getElementById('f-clave').addEventListener('submit', ev => { ev.preventDefault(); entrar(document.getElementById('clave').value, document.getElementById('recordar').checked); });
+const guardada = localStorage.getItem(CLAVE_LS) || sessionStorage.getItem(CLAVE_LS);
+if (guardada) entrar(guardada, !!localStorage.getItem(CLAVE_LS));
+
+// ================= ACTUALIZAR (solo para quien sube el Excel) =================
+const A = id => document.getElementById(id);
+function abrirActualizar(){
+  A('a-clave').value = window.CLAVE_ACTUAL || '';
+  A('a-repo').value = localStorage.getItem('minutos-alaves-repo') || (location.hostname.endsWith('github.io') ? location.hostname.split('.')[0] + '/' + location.pathname.split('/').filter(Boolean)[0] : '');
+  A('a-token').value = localStorage.getItem('minutos-alaves-token') || '';
+  A('a-msg').textContent = ''; A('modal-act').classList.remove('oculto');
+}
+A('a-cerrar').addEventListener('click', () => A('modal-act').classList.add('oculto'));
+async function prepararCifrado(){
+  const f = A('a-excel').files[0], pass = A('a-clave').value;
+  if (!f) throw new Error('Elige el Excel.');
+  if (pass.length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.');
+  const buf = await f.arrayBuffer();
+  const prueba = await leerExcel(buf);                       // comprueba que el Excel se lee bien
+  if (!prueba.RAW.length) throw new Error('El Excel no tiene minutos.');
+  return {bin: await cifrar(buf, pass), pass, n: prueba.PARTIDOS.filter(p => !p.aplazado).length};
+}
+const aBase64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+A('a-descargar').addEventListener('click', async () => {
+  const msg = A('a-msg');
+  try {
+    msg.className = 'msg'; msg.textContent = 'Preparando…';
+    const {bin, n} = await prepararCifrado();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bin])); a.download = 'datos.bin'; a.click();
+    msg.className = 'msg ok'; msg.textContent = 'datos.bin generado (' + n + ' partidos). Súbelo al repositorio sustituyendo el anterior.';
+  } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; }
+});
+A('a-subir').addEventListener('click', async () => {
+  const msg = A('a-msg'), b = A('a-subir');
+  const repo = A('a-repo').value.trim(), token = A('a-token').value.trim();
+  try {
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('Escribe el repositorio como usuario/repositorio.');
+    if (!token) throw new Error('Falta el token de GitHub.');
+    b.disabled = true; msg.className = 'msg'; msg.textContent = 'Cifrando el Excel…';
+    const {bin, pass, n} = await prepararCifrado();
+    localStorage.setItem('minutos-alaves-repo', repo); localStorage.setItem('minutos-alaves-token', token);
+    const url = 'https://api.github.com/repos/' + repo + '/contents/' + ARCHIVO_DATOS;
+    const h = {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'};
+    msg.textContent = 'Subiendo a GitHub…';
+    const prev = await fetch(url, {headers: h});
+    const sha = prev.ok ? (await prev.json()).sha : undefined;
+    const put = await fetch(url, {method:'PUT', headers: h, body: JSON.stringify({message:'Actualizar minutos (' + n + ' partidos)', content: aBase64(bin), sha})});
+    if (!put.ok) throw new Error('GitHub respondió ' + put.status + '. Revisa el token y el repositorio.');
+    localStorage.setItem(CLAVE_LS, pass);
+    msg.className = 'msg ok'; msg.textContent = 'Subido. GitHub Pages tarda 1-2 minutos en publicarlo; después, recarga la página.';
+  } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; }
+  b.disabled = false;
+});
+A('b-act').addEventListener('click', abrirActualizar);
+A('b-act2').addEventListener('click', abrirActualizar);
+</script>
+</body>
+</html>
