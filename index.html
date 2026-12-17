@@ -338,7 +338,7 @@ const nLiga = PARTIDOS.filter(x => x.c === 'Liga' && dur[x.n]).length;
 $('k-jor').textContent = nLiga;
 $('k-min').textContent = posibles.liga.toLocaleString('es-ES') + '′';
 $('k-med').textContent = Math.round(posibles.liga / nLiga) + '′';
-const ultima = PARTIDOS.filter(x => x.c === 'Liga' && dur[x.n]).pop();
+const ultima = PARTIDOS.filter(x => x.c === 'Liga' && dur[x.n]).sort((a,b) => parseInt(a.j.slice(1)) - parseInt(b.j.slice(1))).pop();
 $('actualizado').textContent = 'Datos hasta la ' + ultima.j + ' (' + ultima.nombre + ')' + (PARTIDOS.some(x => x.aplazado) ? ' · ' + PARTIDOS.filter(x => x.aplazado).map(x => x.j).join(', ') + ' aplazada' : '') + ' · minutos con descuento incluido';
 
 // ---- tooltip ----
@@ -509,7 +509,8 @@ pintar();
 // ================= CONFIGURACIÓN =================
 const ARCHIVO_DATOS = 'datos.bin';          // Excel cifrado que lee la página
 const EXCLUIR = ['IRAIDE'];                 // jugadoras que no se muestran
-const JORNADAS_APLAZADAS = [10];            // se muestran como columna "Aplazada"
+const JORNADAS_APLAZADAS = [];              // aplazadas aún sin jugar: se muestran como columna "Aplazada"
+const JORNADA_FIJA = {'TENERIFE': 10};      // partidos aplazados ya jugados: columna del Excel -> nº de jornada
 const POSICIONES = {
   SOFI:'Portera', SOMEA:'Portera', PICHI:'Central', 'INÉS':'Central', INES:'Central', AMAYA:'Central',
   JULIETTE:'Lateral', MERCHE:'Lateral', LAIA:'Lateral', HANANE:'Lateral', NAYADET:'MCD', SHINJI:'MCD',
@@ -594,9 +595,15 @@ async function leerExcel(buf){
     const [corto, largo] = RIVALES[cabTxt] || [cabTxt.slice(0,3), nombreBonito(cabTxt)];
     let etiqueta = 'Copa';
     if (!esCopa){
-      jor++;
-      while (JORNADAS_APLAZADAS.includes(jor)){ PARTIDOS.push({n:'apl'+jor, j:'J'+jor, r:'Aplaz.', nombre:'J'+jor+' aplazada', c:'Liga', aplazado:true}); jor++; }
-      etiqueta = 'J' + jor;
+      if (JORNADA_FIJA[cabTxt]) etiqueta = 'J' + JORNADA_FIJA[cabTxt];
+      else {
+        jor++;
+        while (JORNADAS_APLAZADAS.includes(jor) || Object.values(JORNADA_FIJA).includes(jor)){
+          if (JORNADAS_APLAZADAS.includes(jor)) PARTIDOS.push({n:'apl'+jor, j:'J'+jor, r:'Aplaz.', nombre:'J'+jor+' aplazada', c:'Liga', aplazado:true});
+          jor++;
+        }
+        etiqueta = 'J' + jor;
+      }
     }
     PARTIDOS.push({n:c, j:etiqueta, r:corto, nombre: largo + (esCopa ? ' (Copa)' : ''), c: esCopa ? 'Copa' : 'Liga'});
     jugadoras.forEach((j, i) => {
